@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ss-primary: #e91e63;
+  --ss-secondary: #6a1b9a;
+  --ss-accent: #ff4081;
+  --ss-bg: #f8f9fa;
+  --ss-ink: #222235;
+  --ss-muted: #6b7280;
+  --ss-radius: 18px;
+}
+
+@layer base {
+  body {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--ss-bg);
+    color: var(--ss-ink);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: Poppins, Inter, sans-serif;
+  }
+}
+
+@layer components {
+  .bg-ss-gradient {
+    background: linear-gradient(135deg, var(--ss-primary), var(--ss-secondary));
+  }
+
+  .text-ss-gradient {
+    background: linear-gradient(135deg, var(--ss-primary), var(--ss-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-ss-gradient {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold text-white transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed;
+    background: linear-gradient(135deg, var(--ss-primary), var(--ss-secondary));
+    box-shadow: 0 10px 22px rgba(233, 30, 99, 0.25);
+  }
+  .btn-ss-gradient:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(106, 27, 154, 0.3);
+  }
+
+  .btn-ss-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200;
+    background: rgba(233, 30, 99, 0.09);
+    color: var(--ss-primary);
+    border: 1px solid rgba(233, 30, 99, 0.16);
+  }
+  .btn-ss-soft:hover:not(:disabled) {
+    background: rgba(233, 30, 99, 0.15);
+    color: var(--ss-secondary);
+  }
+
+  .ss-card {
+    @apply bg-white rounded-[18px] border border-gray-100/80;
+    box-shadow: 0 14px 38px rgba(31, 41, 55, 0.07);
+  }
+
+  .ss-glass {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: var(--ss-radius);
+    box-shadow: 0 24px 70px rgba(38, 22, 47, 0.18);
+    backdrop-filter: blur(18px);
+  }
+
+  .ss-input {
+    @apply w-full rounded-[14px] border border-gray-200 bg-white px-4 py-2.5 text-sm text-ss-ink placeholder:text-gray-400 transition focus:outline-none;
+  }
+  .ss-input:focus {
+    border-color: rgba(233, 30, 99, 0.55);
+    box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.12);
+  }
+
+  .metric-primary {
+    background: linear-gradient(135deg, #e91e63, #6a1b9a);
+  }
+  .metric-blue {
+    background: linear-gradient(135deg, #2563eb, #14b8a6);
+  }
+  .metric-green {
+    background: linear-gradient(135deg, #16a34a, #65a30d);
+  }
+  .metric-amber {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+  }
+  .metric-danger {
+    background: linear-gradient(135deg, #dc2626, #be123c);
+  }
+}
+
+.ss-auth-bg {
+  background:
+    linear-gradient(135deg, rgba(233, 30, 99, 0.18), rgba(106, 27, 154, 0.22)),
+    url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=80')
+      center / cover no-repeat;
+}
+
+.ss-hero-bg {
+  background:
+    linear-gradient(105deg, rgba(32, 18, 43, 0.88) 0%, rgba(106, 27, 154, 0.65) 55%, rgba(233, 30, 99, 0.45) 100%),
+    url('https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1800&q=80')
+      center / cover no-repeat;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.35s ease both;
+}
+
+@keyframes sosPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55), 0 12px 26px rgba(233, 30, 99, 0.4); }
+  50% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0), 0 12px 26px rgba(233, 30, 99, 0.4); }
+}
+
+.animate-sos-pulse {
+  animation: sosPulse 2s infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .ss-card {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+  }
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
