@@ -42,7 +42,7 @@ export function StatusBadge({ status }) {
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+      className={`inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
         styles[status] || styles.Pending
       }`}
     >
@@ -59,7 +59,7 @@ export function PriorityBadge({ priority }) {
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+      className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${
         styles[priority] || styles.Low
       }`}
     >
@@ -78,7 +78,7 @@ export function SosStatusBadge({ status }) {
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
+      className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${
         styles[status] || 'bg-gray-100 text-gray-700'
       }`}
     >

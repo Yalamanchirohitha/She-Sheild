@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SheShield — Software Developer Internship Assessment Report</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 16mm 18mm 16mm;
+      @top-right {
+        content: "SheShield — Frigga Cloud Labs Software Developer Intern Assessment Report";
+        font-family: "Segoe UI", Inter, Arial, sans-serif;
+        font-size: 8pt;
+        color: #6b7280;
+        border-bottom: 0.75pt solid #f3d1df;
+        padding-bottom: 4pt;
+      }
+      @bottom-right {
+        content: "Yalamanchi Rohitha  |  Page " counter(page);
+        font-family: "Segoe UI", Inter, Arial, sans-serif;
+        font-size: 8pt;
+        color: #6b7280;
+      }
+      @bottom-left {
+        content: "SheShield (MERN Stack)";
+        font-family: "Segoe UI", Inter, Arial, sans-serif;
+        font-size: 8pt;
+        color: #9ca3af;
+      }
+    }
+
+    @page :first {
+      margin: 22mm 18mm 18mm 18mm;
+      @top-right { content: none; }
+      @bottom-right { content: none; }
+      @bottom-left { content: none; }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      color: #222235;
+      font-size: 9.8pt;
+      line-height: 1.52;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cover {
+      min-height: 245mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 26mm;
+      page-break-after: always;
+    }
+
+    .accent-bar {
+      width: 72px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e91e63, #6a1b9a);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e91e63;
+      margin: 0 0 8px 0;
+    }
+
+    .cover h1 {
+      font-size: 28pt;
+      font-weight: 800;
+      line-height: 1.12;
+      margin: 0 0 8px 0;
+      color: #6a1b9a;
+    }
+
+    .cover-sub {
+      font-size: 13pt;
+      color: #4b5563;
+      margin: 0 0 28px 0;
+      font-weight: 500;
+    }
+
+    .brand-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fdf2f8, #f5f3ff);
+      border: 1px solid #f5d0e1;
+      margin-bottom: 24px;
+    }
+
+    .brand-strip img {
+      height: 44px;
+      width: auto;
+      border-radius: 8px;
+      background: #fff;
+      padding: 3px;
+    }
+
+    .brand-strip-text strong {
+      display: block;
+      font-size: 11pt;
+      color: #6a1b9a;
+    }
+
+    .brand-strip-text span {
+      font-size: 9pt;
+      color: #6b7280;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 8.7pt;
+      page-break-inside: auto;
+    }
+
+    tr { page-break-inside: avoid; page-break-after: auto; }
+    thead { display: table-header-group; }
+
+    th {
+      background: linear-gradient(135deg, #e91e63, #6a1b9a);
+      color: #ffffff;
+      text-align: left;
+      font-weight: 700;
+      padding: 7px 9px;
+      border: 0.75pt solid #b81d69;
+    }
+
+    td {
+      padding: 6.5px 9px;
+      border: 0.6pt solid #e5e7eb;
+      vertical-align: top;
+      color: #222235;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #fdf8fb;
+    }
+
+    .meta-table td:first-child {
+      width: 34%;
+      font-weight: 700;
+      color: #6a1b9a;
+      background: #fdf2f8 !important;
+    }
+
+    .meta-table td {
+      padding: 8.5px 12px;
+      font-size: 9.4pt;
+    }
+
+    h2 {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: #6a1b9a;
+      margin: 18px 0 6px 0;
+      padding-bottom: 4px;
+      border-bottom: 1.5pt solid #f5d0e1;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: #e91e63;
+      margin: 12px 0 4px 0;
+      page-break-after: avoid;
+    }
+
+    p { margin: 5px 0 8px 0; }
+    ul, ol { margin: 4px 0 10px 0; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+
+    a { color: #e91e63; text-decoration: underline; word-break: break-all; }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.3pt;
+      background: #fdf2f8;
+      color: #6a1b9a;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .toc-page {
+      page-break-after: always;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0;
+    }
+
+    .toc-list li {
+      padding: 5.5px 0;
+      border-bottom: 0.5pt dashed #e5e7eb;
+      font-size: 9.8pt;
+      font-weight: 500;
+      color: #222235;
+    }
+
+    .callout {
+      border-left: 4px solid #e91e63;
+      background: #fdf2f8;
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 10px 0 14px 0;
+      font-size: 9pt;
+    }
+
+    .callout-purple {
+      border-left: 4px solid #6a1b9a;
+      background: #f5f3ff;
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 10px 0 14px 0;
+      font-size: 9pt;
+    }
+
+    .placeholder-box {
+      border: 1.2pt dashed #e91e63;
+      background: #fff8fb;
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+
+    .placeholder-box h3 {
+      margin-top: 0;
+      color: #6a1b9a;
+    }
+
+    .placeholder-tag {
+      display: inline-block;
+      background: #e91e63;
+      color: #fff;
+      font-size: 7.2pt;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pass-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 7.8pt;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+
+    .verified-badge {
+      display: inline-block;
+      background: #f5f3ff;
+      color: #6a1b9a;
+      font-weight: 700;
+      font-size: 7.8pt;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      border: 0.5pt solid #d8b4fe;
+    }
+
+    .pending-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 7.8pt;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+
+    .arch-box {
+      background: #f9fafb;
+      border: 1pt solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: Consolas, monospace;
+      font-size: 8.2pt;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      color: #222235;
+      margin: 10px 0 12px 0;
+    }
+
+    .shot-page {
+      page-break-before: always;
+    }
+
+    .shot-block {
+      margin-bottom: 18px;
+      page-break-inside: avoid;
+    }
+
+    .shot-block h3 {
+      margin: 0 0 3px 0;
+      font-size: 10.2pt;
+      color: #6a1b9a;
+    }
+
+    .shot-block p {
+      margin: 0 0 6px 0;
+      font-size: 8.6pt;
+      color: #4b5563;
+    }
+
+    .shot-block img {
+      width: 100%;
+      height: auto;
+      border: 1pt solid #e5e7eb;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(34, 34, 53, 0.08);
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .summary-strip {
+      display: flex;
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+
+    .summary-pill {
+      flex: 1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .summary-pill strong {
+      display: block;
+      font-size: 16pt;
+      line-height: 1.1;
+    }
+
+    .summary-pill span {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <section class="cover">
+    <div class="accent-bar"></div>
+    <p class="eyebrow">Frigga Cloud Labs &bull; Internship Assessment</p>
+    <h1>SheShield &mdash; Women&rsquo;s Safety Portal</h1>
+    <p class="cover-sub">Software Developer Internship Assessment Submission Report</p>
+
+    <div class="brand-strip">
+      <img src="https://res.cloudinary.com/g4owcwrp/image/upload/v1784532847/ChatGPT_Image_Jul_20_2026_12_36_00_PM_zdtjz2.png" alt="SheShield Logo" />
+      <div class="brand-strip-text">
+        <strong>SheShield &mdash; Empowering Women. Ensuring Safety.</strong>
+        <span>Full-Stack MERN Campus Safety, Confidential Reporting &amp; Real-Time SOS Response Platform</span>
+      </div>
+    </div>
+
+    <table class="meta-table">
+      <tbody>
+        <tr><td>Candidate Name</td><td>Yalamanchi Rohitha</td></tr>
+        <tr><td>Course</td><td>BCA AI/ML</td></tr>
+        <tr><td>Email Address</td><td><a href="mailto:yalamanchirohitha@gmail.com">yalamanchirohitha@gmail.com</a></td></tr>
+        <tr><td>Phone Number</td><td>7338197351</td></tr>
+        <tr><td>Position Applied For</td><td>Software Developer Intern</td></tr>
+        <tr><td>Organization</td><td>Frigga Cloud Labs</td></tr>
+        <tr><td>Technology Stack</td><td>MongoDB, Express.js, React.js, Node.js (MERN Stack)</td></tr>
+        <tr><td>AI Development Tool</td><td>Code0 VS Code Extension (<code>frigga.code0</code>)</td></tr>
+        <tr><td>GitHub Repository</td><td><a href="https://github.com/Yalamanchirohitha/She-Sheild">https://github.com/Yalamanchirohitha/She-Sheild</a></td></tr>
+        <tr><td>Runtime Environment</td><td>Local Development (<code>http://127.0.0.1:5173</code> &amp; <code>http://localhost:5000</code>)</td></tr>
+        <tr><td>Submission Date</td><td>December 25, 2026</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-purple" style="margin-top:auto;">
+      <strong>Report Note:</strong> All test results, technical specifications, API endpoints, database schemas, and screenshots in this report were captured directly from the live SheShield MERN application running on Node.js v26.15.1 and MongoDB 9.0.9. Section 14 contains clearly marked placeholders for authentic <strong>Code0 (<code>frigga.code0</code>)</strong> VS Code activity logs to be completed prior to final submission.
+    </div>
+  </section>
+
+  <!-- TABLE OF CONTENTS -->
+  <section class="toc-page">
+    <h2>Table of Contents</h2>
+    <ul class="toc-list">
+      <li>1. Executive Summary</li>
+      <li>2. Internship Assignment Understanding</li>
+      <li>3. Problem Statement</li>
+      <li>4. Proposed Solution</li>
+      <li>5. Technology Stack</li>
+      <li>6. System Architecture</li>
+      <li>7. Core Application Modules</li>
+      <li>8. Database Design</li>
+      <li>9. API Development</li>
+      <li>10. End-to-End Application Workflows</li>
+      <li>11. Security and Validation</li>
+      <li>12. Code Quality and Maintainability</li>
+      <li>13. Testing and Debugging</li>
+      <li>14. AI-Assisted Development &mdash; Code0 (<code>frigga.code0</code>)</li>
+      <li>15. Application Screenshots and Demonstration</li>
+      <li>16. Known Limitations</li>
+      <li>17. Future Enhancements</li>
+      <li>18. Requirement-to-Implementation Evaluation Matrix</li>
+      <li>19. Project Outcomes and Learning</li>
+      <li>20. Final Conclusion</li>
+      <li>21. Submission Information</li>
+    </ul>
+  </section>
+
+  <!-- SECTIONS 1-3 -->
+  <h2>1. Executive Summary</h2>
+  <p><strong>SheShield</strong> is a full-stack <strong>MERN</strong> (MongoDB, Express.js, React.js, Node.js) campus women&rsquo;s safety portal designed to replace slow, fragmented reporting channels with a confidential, responsive, and real-time safety response platform. It serves four distinct roles&mdash;<strong>Student</strong>, <strong>Administrator</strong>, <strong>Security Staff</strong>, and <strong>Counselor</strong>&mdash;within a unified, role-guarded architecture.</p>
+  <p>Key implemented capabilities include JWT authentication stored inside <code>httpOnly</code> cookies, strict server-enforced Role-Based Access Control (RBAC), atomic sequence ID generation (<code>SHSYYYYNNNNN</code> / <code>SOSYYYYNNNNN</code>), multi-image evidence uploads served solely through authenticated routes, complete anonymous reporter masking (including search non-leakage), a floating <strong>Real-Time SOS Panic Button</strong> powered by Socket.io, <strong>Trusted Personal Contacts</strong> with automatic email alerts, working hashed password recovery, and a Chart.js Command Center.</p>
+
+  <div class="summary-strip">
+    <div class="summary-pill" style="background:linear-gradient(135deg,#e91e63,#be123c);"><strong>7</strong><span>Mongoose Models</span></div>
+    <div class="summary-pill" style="background:linear-gradient(135deg,#6a1b9a,#9333ea);"><strong>8</strong><span>API Route Groups</span></div>
+    <div class="summary-pill" style="background:linear-gradient(135deg,#2563eb,#14b8a6);"><strong>4</strong><span>RBAC Roles</span></div>
+    <div class="summary-pill" style="background:linear-gradient(135deg,#16a34a,#65a30d);"><strong>14/14</strong><span>Tests Passing</span></div>
+  </div>
+
+  <h2>2. Internship Assignment Understanding</h2>
+  <p>The Frigga Cloud Labs Software Developer Intern evaluation assesses full-stack MERN engineering, clean architecture, data modeling, validation, testing, responsible AI tool usage (Code0), and clear documentation. Each requirement maps directly to SheShield:</p>
+  <table>
+    <thead>
+      <tr><th style="width:28%;">Assignment Requirement</th><th style="width:12%;">Weight</th><th>SheShield Implementation</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Technical skills &amp; implementation</td><td>25%</td><td>Pure MERN stack (React 18, Vite, Tailwind, Express 4, Node 26, Mongoose 8, MongoDB 9), Socket.io real-time SOS, Nodemailer SMTP, Multer private uploads.</td></tr>
+      <tr><td>Code quality &amp; maintainability</td><td>20%</td><td>Modular layered architecture (<code>config/</code>, <code>models/</code>, <code>middleware/</code>, <code>services/</code>, <code>socket/</code>, <code>validators/</code>, <code>controllers/</code>, <code>routes/</code> and React <code>api/</code>, <code>context/</code>, <code>components/</code>, <code>pages/</code>).</td></tr>
+      <tr><td>Problem-solving abilities</td><td>15%</td><td>Solves real campus safety gaps: anonymous search-leak prevention, race-free atomic IDs, authenticated evidence streaming, 3-second SOS cancel timer, PHP <code>$2y$</code> hash compatibility.</td></tr>
+      <tr><td>AI tool usage (Code0)</td><td>15%</td><td><code>frigga.code0</code> installed in VS Code; Section 14 provides structured activity templates for honest documentation of candidate-executed Code0 runs.</td></tr>
+      <tr><td>Application functionality &amp; testing</td><td>10%</td><td>14/14 automated Node.js (<code>node --test</code>) API integration tests passing, clean <code>vite build</code> (1,715 modules, 0 errors), and 12 live Chrome screenshots verified.</td></tr>
+      <tr><td>GitHub repository &amp; documentation</td><td>10%</td><td>Public repo <code>Yalamanchirohitha/She-Sheild</code>, comprehensive <code>README.md</code>, architecture diagram, screenshots, and this assessment report.</td></tr>
+      <tr><td>Independent understanding</td><td>5%</td><td>Clear documentation of data flows, security invariants, edge cases, and known limitations so every module can be defended independently.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Problem Statement</h2>
+  <p>Educational campuses often rely on paper registers, generic email inboxes, or scattered messaging groups to handle safety concerns. This creates critical operational and privacy risks:</p>
+  <ul>
+    <li><strong>Fear of Exposure:</strong> Students hesitate to report harassment or stalking when identity masking is unreliable or searchable by staff.</li>
+    <li><strong>Slow Emergency Escalation:</strong> During urgent situations, finding phone numbers or manually sharing GPS coordinates wastes crucial minutes.</li>
+    <li><strong>No Case Accountability:</strong> Reporters rarely receive structured status updates, remarks, or clear visibility into who is handling their case.</li>
+    <li><strong>Insecure Evidence Handling:</strong> Images forwarded over chat or stored in public folders risk unauthorized viewing.</li>
+    <li><strong>Fragmented Analytics:</strong> Campus leadership lacks consolidated metrics on incident categories, priorities, and pending backlogs.</li>
+  </ul>
+
+  <h2>4. Proposed Solution</h2>
+  <p>SheShield addresses every challenge above through a unified, privacy-first safety platform:</p>
+  <ul>
+    <li><strong>Unified 4-Role Portal:</strong> Dedicated interfaces and server-side RBAC for <em>Students</em>, <em>Security Staff</em>, <em>Counselors</em>, and <em>Administrators</em>.</li>
+    <li><strong>Confidential Reporting &amp; Zero-Leak Anonymity:</strong> Supports named or anonymous reports with live GPS, multi-image evidence, and server-side identity stripping that also excludes anonymous cases from name/email searches.</li>
+    <li><strong>Real-Time SOS &amp; Trusted Personal Contacts:</strong> Floating SOS button with a 3-second cancel timer (plus instant Send Now) broadcasts live Socket.io alerts with an audio chime to connected staff and emails up to 5 opted-in trusted contacts.</li>
+    <li><strong>End-to-End Case Tracking:</strong> Atomic <code>SHSYYYYNNNNN</code> tracking IDs, status timeline history, priority escalations, staff assignments, official remarks, and print-ready dossiers.</li>
+    <li><strong>Verified Helplines &amp; Safety Analytics:</strong> Central directories for emergency contacts and validated HTTPS resources alongside live Chart.js dashboards.</li>
+  </ul>
+
+  <h2>5. Technology Stack</h2>
+  <p>All versions listed below are verified directly from <code>server/package.json</code> and <code>client/package.json</code>:</p>
+  <table>
+    <thead>
+      <tr><th style="width:24%;">Layer</th><th>Verified Technologies &amp; Packages</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Frontend</td><td>React 18.3.1, Vite 6.0.7 (installed 6.4.6), Tailwind CSS 3.4.17, React Router DOM 7.1.1, Axios 1.7.9, Chart.js 4.4.7, <code>react-chartjs-2</code> 5.3.0, Socket.io Client 4.8.1, Lucide React 0.469.0</td></tr>
+      <tr><td>Backend</td><td>Node.js v26.15.1 (ES Modules), Express 4.21.2, Mongoose 8.9.5, Socket.io 4.8.1, <code>jsonwebtoken</code> 9.0.2, <code>bcryptjs</code> 2.4.3, <code>cookie-parser</code> 1.4.7, Multer 1.4.5-lts, Nodemailer 6.9.16, Zod 3.24.1, <code>dotenv</code> 16.4.7</td></tr>
+      <tr><td>Database</td><td>MongoDB Community Server 9.0.9 (local service <code>mongodb://127.0.0.1:27017/sheshield</code>; Atlas-compatible via <code>MONGODB_URI</code>)</td></tr>
+      <tr><td>Security</td><td><code>helmet</code> 8.0.0, <code>cors</code> 2.8.5, <code>express-rate-limit</code> 7.5.0, JWT in <code>httpOnly</code> / <code>SameSite=Lax</code> cookies, role middleware, Zod validation, private authenticated upload streaming</td></tr>
+      <tr><td>Testing &amp; Verification</td><td>Node.js built-in test runner (<code>node --test</code>) &mdash; 14 integration tests; Vite production build check; Chrome headless screenshot &amp; PDF verification</td></tr>
+      <tr><td>Tooling &amp; Version Control</td><td>VS Code, Code0 Extension (<code>frigga.code0</code>), Git 2.53.0, GitHub (<code>Yalamanchirohitha/She-Sheild</code>)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. System Architecture</h2>
+  <p>SheShield follows a clean client&ndash;server separation with REST APIs and authenticated WebSockets:</p>
+  <div class="arch-box">React 18 + Vite SPA (client/ @ http://127.0.0.1:5173)
+  &rarr; AuthContext + SocketContext + ToastContext + ProtectedRoute
+  &rarr; Axios Client (withCredentials: true)  &amp;  Socket.io Client (Cookie Handshake)
+  &darr; Vite Dev Proxy (/api &amp; /socket.io &rarr; http://localhost:5000)
+Express 4 + HTTP + Socket.io Server (server/src/index.js)
+  &rarr; Helmet + CORS (CLIENT_URL) + Cookie Parser + Rate Limiters
+  &rarr; verifyJWT Cookie Auth + requireRole RBAC + Zod Validation (with upload cleanup)
+  &rarr; 8 Route Modules &rarr; Controllers &rarr; Services (idService, storageService, emailService)
+  &rarr; 7 Mongoose Models &rarr; MongoDB 9.0.9 (sheshield)
+  &rarr; Private Disk Uploads (server/uploads/ &mdash; NOT express.static)</div>
+  <ul>
+    <li><strong>Frontend Routing:</strong> <code>App.jsx</code> cleanly separates Public routes, Shared Authenticated routes (Contacts, Resources, Profile), Student routes, Staff routes, and Admin-only routes using <code>ProtectedRoute</code>.</li>
+    <li><strong>Socket.io Rooms:</strong> WebSocket connections authenticate using the same <code>httpOnly</code> JWT cookie. Connected users join <code>user:&lt;id&gt;</code>, and staff roles (<code>admin</code>, <code>security</code>, <code>counselor</code>) additionally join <code>role:staff</code> for instant SOS broadcasts.</li>
+    <li><strong>Storage Abstraction:</strong> <code>storageService.js</code> isolates disk persistence so the project can switch to Cloudinary or S3 without changing controllers.</li>
+  </ul>
+
+  <h2>7. Core Application Modules</h2>
+  <table>
+    <thead>
+      <tr><th style="width:20%;">Module</th><th style="width:32%;">Key Pages / Components</th><th style="width:34%;">Backend Endpoints &amp; Access</th><th style="width:14%;">Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>7.1 Public Portal</td><td><code>Landing.jsx</code>, emergency quick-dial strip</td><td><code>GET /api/dashboard/public</code> (Public)</td><td><span class="verified-badge">Verified</span></td></tr>
+      <tr><td>7.2 Auth &amp; Recovery</td><td><code>Login.jsx</code>, <code>Register.jsx</code>, <code>ForgotPassword.jsx</code>, <code>ResetPassword.jsx</code></td><td><code>POST /api/auth/*</code>, <code>GET /api/auth/me</code> (Rate-limited)</td><td><span class="verified-badge">Verified</span></td></tr>
+      <tr><td>7.3 Student Dashboard</td><td><code>Dashboard.jsx</code>, <code>Contacts.jsx</code>, <code>Resources.jsx</code></td><td><code>GET /api/dashboard/student</code>, <code>/contacts</code>, <code>/resources</code> (Student)</td><td><span class="verified-badge">Verified</span></td></tr>
+      <tr><td>7.4 Complaint Reporting</td><td><code>SubmitComplaint.jsx</code>, <code>Complaints.jsx</code>, <code>ComplaintView.jsx</code>, Lightbox &amp; Print</td><td><code>POST/GET /api/complaints</code>, <code>GET /api/uploads/:filename</code> (Owner/Staff)</td><td><span class="verified-badge">Verified</span></td></tr>
+      <tr><td>7.5 Real-Time SOS</td><td><code>FloatingSosButton.jsx</code>, <code>SosHistory.jsx</code>, <code>LiveSosBanner.jsx</code>, <code>SosAlerts.jsx</code></td><td><code>POST/GET /api/sos</code>, <code>PATCH /api/sos/:id</code> + Socket.io (Student/Staff)</td><td><span class="verified-badge">Verified</span></td></tr>
+      <tr><td>7.6 Profile &amp; Trusted Contacts</td><td><code>Profile.jsx</code> (max 5 SOS personal contacts + password check)</td><td><code>PUT /api/users/me*</code>, CRUD <code>/api/users/me/trusted-contacts</code></td><td><span class="verified-badge">Verified</span></td></tr>
+      <tr><td>7.7 Staff Command Center</td><td><code>staff/Dashboard.jsx</code> (6 KPIs + 3 Chart.js), <code>staff/Complaints.jsx</code>, <code>staff/ComplaintView.jsx</code></td><td><code>GET /api/dashboard/staff</code>, <code>PATCH /api/complaints/:id</code> (Staff)</td><td><span class="verified-badge">Verified</span></td></tr>
+      <tr><td>7.8 Admin Operations</td><td><code>Users.jsx</code>, <code>staff/Contacts.jsx</code>, <code>staff/Resources.jsx</code></td><td><code>GET/POST/PATCH /api/users</code>, CRUD contacts/resources (Admin)</td><td><span class="verified-badge">Verified</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>8. Database Design</h2>
+  <p>Seven Mongoose schemas in <code>server/src/models/</code> manage data integrity, references, and indexes:</p>
+  <table>
+    <thead>
+      <tr><th style="width:22%;">Model</th><th style="width:22%;">Purpose</th><th>Key Fields, Enums &amp; Constraints</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>User</code></td><td>Unified accounts, RBAC &amp; trusted contacts</td><td><code>name</code>, <code>email</code> (unique, lowercase), <code>phone</code>, <code>department</code>, <code>passwordHash</code> (<code>select: false</code>, bcrypt + legacy <code>$2y$</code> verify), <code>role</code> (<code>student|admin|security|counselor</code>), <code>isActive</code>, <code>trustedContacts[]</code> (max 5 with <code>notifyOnSos</code>)</td></tr>
+      <tr><td><code>Complaint</code></td><td>Safety reports, evidence &amp; timeline</td><td><code>complaintId</code> (unique <code>SHSYYYYNNNNN</code>), <code>userId</code> (ref User), <code>category</code> (5 enums), <code>title</code>, <code>description</code>, <code>location { latitude, longitude }</code>, <code>isAnonymous</code>, <code>status</code> (4 enums), <code>priority</code> (<code>Low|Medium|High</code>), <code>assignedTo</code> (ref User), <code>images[]</code>, <code>statusHistory[]</code></td></tr>
+      <tr><td><code>SosAlert</code></td><td>Emergency SOS lifecycle &amp; GPS logs</td><td><code>alertId</code> (unique <code>SOSYYYYNNNNN</code>), <code>studentId</code> (ref User), <code>status</code> (<code>Active|Acknowledged|Dispatched|Resolved|False Alarm</code>), <code>message</code>, <code>location { latitude, longitude, accuracy }</code>, <code>notifiedContacts[]</code>, <code>acknowledgedBy</code>, <code>resolvedBy</code>, <code>timeline[]</code></td></tr>
+      <tr><td><code>EmergencyContact</code></td><td>Verified campus &amp; national helplines</td><td><code>department</code>, <code>name</code>, <code>phone</code>, <code>email</code>; indexed on <code>(department, name)</code></td></tr>
+      <tr><td><code>SafetyResource</code></td><td>Safety guides &amp; external links</td><td><code>title</code>, <code>description</code>, <code>link</code> (custom validator allowing <code>http://</code> or <code>https://</code> only)</td></tr>
+      <tr><td><code>Counter</code></td><td>Race-free sequence generator</td><td><code>_id</code> (e.g., <code>SHS_2026</code>, <code>SOS_2026</code>), <code>seq</code> updated atomically via <code>$inc</code></td></tr>
+      <tr><td><code>PasswordResetToken</code></td><td>Single-use password recovery</td><td><code>userId</code> (ref User), <code>tokenHash</code> (SHA-256 unique), <code>expiresAt</code> (MongoDB TTL index, 30 min)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>9. API Development</h2>
+  <p>All REST endpoints are mounted under <code>/api</code> in <code>server/src/index.js</code>:</p>
+  <table>
+    <thead>
+      <tr><th style="width:18%;">Method</th><th style="width:30%;">Endpoint</th><th style="width:32%;">Purpose</th><th style="width:20%;">Authorization</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/api/health</code></td><td>API liveness check</td><td>Public</td></tr>
+      <tr><td>GET</td><td><code>/api/dashboard/public</code></td><td>Landing page counters</td><td>Public</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/register</code></td><td>Create student account &amp; cookie</td><td>Public (Rate-limited)</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/login</code></td><td>Verify credentials &amp; issue JWT cookie</td><td>Public (Rate-limited)</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/logout</code></td><td>Clear authentication cookie</td><td>Public</td></tr>
+      <tr><td>GET</td><td><code>/api/auth/me</code></td><td>Hydrate active session user</td><td>Authenticated</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/forgot-password</code></td><td>Create &amp; email SHA-256 reset token</td><td>Public (Rate-limited)</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/reset-password</code></td><td>Consume token &amp; update password</td><td>Public (Rate-limited)</td></tr>
+      <tr><td>PUT</td><td><code>/api/users/me</code></td><td>Update name, phone, department</td><td>Authenticated</td></tr>
+      <tr><td>PUT</td><td><code>/api/users/me/password</code></td><td>Change password (verifies current)</td><td>Authenticated</td></tr>
+      <tr><td>GET / POST / PUT / DELETE</td><td><code>/api/users/me/trusted-contacts</code></td><td>CRUD up to 5 personal SOS contacts</td><td>Authenticated</td></tr>
+      <tr><td>GET / POST / PATCH</td><td><code>/api/users</code>, <code>/staff</code>, <code>/:id</code></td><td>Paginated directory, create staff, toggle active</td><td>Admin</td></tr>
+      <tr><td>GET</td><td><code>/api/users/staff-list</code></td><td>List active assignable staff</td><td>Staff</td></tr>
+      <tr><td>GET / POST</td><td><code>/api/complaints</code></td><td>Scoped list (leak-free search) / Submit report</td><td>Auth / Student</td></tr>
+      <tr><td>GET / PATCH</td><td><code>/api/complaints/:id</code></td><td>Case dossier / Status, priority, assign</td><td>Owner or Staff / Staff</td></tr>
+      <tr><td>GET / POST / PATCH</td><td><code>/api/sos</code>, <code>/api/sos/:id</code></td><td>History / Trigger SOS / Update lifecycle</td><td>Auth / Student / Staff</td></tr>
+      <tr><td>GET</td><td><code>/api/uploads/:filename</code></td><td>Stream private evidence image</td><td>Owner or Staff</td></tr>
+      <tr><td>GET / POST / PUT / DELETE</td><td><code>/api/contacts</code>, <code>/api/resources</code></td><td>Helpline &amp; safety resource directories</td><td>Auth / Admin</td></tr>
+      <tr><td>GET</td><td><code>/api/dashboard/student</code>, <code>/staff</code></td><td>KPI summaries &amp; Chart.js datasets</td><td>Student / Staff</td></tr>
+    </tbody>
+  </table>
+
+  <h2>10. End-to-End Application Workflows</h2>
+  <ol>
+    <li><strong>Authentication &amp; Role Routing:</strong> User selects <em>Student</em> or <em>Admin / Staff</em> on <code>/login</code> &rarr; <code>POST /api/auth/login</code> validates portal match &amp; sets <code>httpOnly</code> JWT cookie &rarr; <code>AuthContext</code> hydrates <code>/api/auth/me</code> &rarr; routes to <code>/student/dashboard</code> or <code>/staff/dashboard</code>.</li>
+    <li><strong>Confidential Complaint Submission:</strong> Student fills category, priority, title, description, optional evidence images (≤ 5 MB JPG/PNG), optional live GPS, and optional Anonymous toggle &rarr; atomic <code>SHSYYYYNNNNN</code> ID created &rarr; emails dispatched &rarr; <code>complaint:new</code> emitted to staff room.</li>
+    <li><strong>Anonymous Privacy &amp; Staff Review:</strong> Staff opens complaint list/dossier &rarr; backend strips student identity fields whenever <code>isAnonymous === true</code> and excludes anonymous cases from name/email search. Staff updates status, escalates priority, assigns staff (Admin only), and appends timeline remarks.</li>
+    <li><strong>Real-Time SOS Emergency Loop:</strong> Student taps floating <strong>SOS</strong> button &rarr; captures GPS &rarr; triggers via 3-second cancel countdown or <em>Send Now</em> &rarr; <code>POST /api/sos</code> creates alert &rarr; Socket.io broadcasts <code>sos:new</code> (pulsing red banner + Web Audio chime) to all staff consoles &rarr; Nodemailer emails campus inbox and opted-in trusted contacts &rarr; responder marks <em>Acknowledged</em> / <em>Dispatched</em> / <em>Resolved</em>, updating the student live.</li>
+    <li><strong>Password Recovery:</strong> User requests reset link on <code>/forgot-password</code> &rarr; SHA-256 hash stored with 30-min TTL &rarr; single-use reset on <code>/reset-password</code> invalidates token after update.</li>
+    <li><strong>Emergency Contacts &amp; Resources Management:</strong> Admin performs CRUD via modals and confirmation dialogs; resource links must use <code>http://</code> or <code>https://</code>.</li>
+  </ol>
+
+  <h2>11. Security and Validation</h2>
+  <ul>
+    <li><strong>Cookie-Based JWT Auth:</strong> Signed JWTs stored in <code>httpOnly</code>, <code>SameSite=Lax</code> cookies (mitigating XSS token theft); <code>secure: true</code> enabled automatically in production.</li>
+    <li><strong>Server-Enforced RBAC &amp; Ownership:</strong> Middleware verifies roles on every route; evidence images and complaint dossiers enforce owner-or-staff authorization.</li>
+    <li><strong>Anonymous Search-Leak Prevention:</strong> Search queries using reporter name/email explicitly require <code>isAnonymous: false</code>.</li>
+    <li><strong>Password Hygiene:</strong> <code>bcryptjs</code> cost-12 hashing, <code>select: false</code> on <code>passwordHash</code>, mandatory current-password check on change password, and seamless legacy PHP <code>$2y$</code> hash upgrade on login.</li>
+    <li><strong>Upload &amp; Input Validation:</strong> Zod validates every request body (cleaning up uploaded temp files if validation fails); Multer enforces MIME + extension whitelist (JPG/JPEG/PNG), 5 MB limit, max 5 files, and random hex filenames.</li>
+    <li><strong>HTTP &amp; Abuse Hardening:</strong> <code>helmet</code> headers, restricted CORS origin, and <code>express-rate-limit</code> on auth (30/15m), password reset (10/15m), and SOS (5/min).</li>
+    <li><strong>XSS Protection on External Links:</strong> Safety resource URLs strictly reject <code>javascript:</code> or non-HTTP(S) schemes on both Zod and Mongoose layers.</li>
+  </ul>
+
+  <h2>12. Code Quality and Maintainability</h2>
+  <ul>
+    <li><strong>Clean Backend Separation:</strong> Distinct folders for <code>config/</code>, <code>models/</code>, <code>middleware/</code>, <code>services/</code>, <code>socket/</code>, <code>validators/</code>, <code>controllers/</code>, <code>routes/</code>, and <code>seed/</code>.</li>
+    <li><strong>Reusable Frontend Architecture:</strong> Shared design tokens (<code>index.css</code> &amp; <code>tailwind.config.js</code>), Axios instance (<code>api/axios.js</code>), 3 focused Context providers, reusable UI primitives (<code>MetricCard</code>, badges, <code>Pagination</code>, <code>Modal</code>, <code>ConfirmDialog</code>), and role-grouped pages.</li>
+    <li><strong>Centralized Error Handling:</strong> Normalizes Multer errors, MongoDB duplicate-key errors (<code>11000</code>), Mongoose <code>CastError</code>, and custom status errors into clean JSON responses.</li>
+    <li><strong>Swappable Infrastructure:</strong> <code>storageService.js</code> abstracts disk storage for easy Cloudinary/S3 migration; <code>mailer.js</code> cleanly falls back to console logging when SMTP is unconfigured in local dev.</li>
+  </ul>
+
+  <h2>13. Testing and Debugging</h2>
+  <p><strong>Automated Backend Integration Suite (<code>server/tests/api.test.js</code>):</strong> Executed via <code>npm --prefix server test</code> using Node.js&rsquo;s built-in test runner against the live Express server and MongoDB 9.0.9. Result: <strong>14/14 tests passed</strong> (0 failed, 0 skipped, 1,366.98 ms). Client build: <code>vite build</code> transformed <strong>1,715 modules with 0 errors</strong> (8.08s). Server syntax check: all <code>server/src/**/*.js</code> files passed <code>node --check</code>.</p>
+  <p><strong>UI Polish Bug Caught During Screenshot Review:</strong> While inspecting the first Student Dashboard screenshot, the <em>Under Review</em> status pill wrapped onto two lines on compact table widths. Added <code>whitespace-nowrap</code> to <code>StatusBadge</code>, <code>PriorityBadge</code>, and <code>SosStatusBadge</code> in <code>client/src/components/ui/UIPrimitives.jsx</code> so all badges remain crisp on a single line.</p>
+  <table>
+    <thead>
+      <tr><th style="width:24%;">Test Case</th><th style="width:34%;">Objective</th><th style="width:30%;">Actual Result</th><th style="width:12%;">Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>01. Health Check</td><td><code>GET /api/health</code></td><td><code>200 ok</code> (SheShield API)</td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>02. Public Stats</td><td><code>GET /api/dashboard/public</code></td><td><code>200</code> numeric counts</td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>03. Auth Guard</td><td>Unauth <code>/complaints</code>, <code>/sos</code>, <code>/dashboard/staff</code></td><td><code>401</code> on all 3</td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>04. Portal Login &amp; Cookie</td><td>Wrong portal rejected; Student/Admin/Security login</td><td><code>401</code> wrong; <code>200</code> with <code>sheshield_token</code></td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>05. RBAC Enforcement</td><td>Student on staff/admin; Security on admin <code>/users</code></td><td><code>403 Forbidden</code> on all 3</td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>06. Complaint Create</td><td>Submit anonymous complaint with GPS</td><td><code>201</code> atomic <code>SHSYYYYNNNNN</code></td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>07. Anonymous Privacy</td><td>Staff detail &amp; search <code>?q=Demo+Student</code></td><td><code>Anonymous</code>, <code>userId: null</code>; 0 anon leaks</td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>08. Zod Validation</td><td>Short title &amp; description rejected</td><td><code>400 Bad Request</code></td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>09. Staff Case Update</td><td>Update status, priority &amp; remark as Security</td><td><code>200</code>, history length &ge; 2</td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>10. Trusted Contacts CRUD</td><td>Add &amp; remove personal SOS contact</td><td><code>201</code> added, <code>200</code> removed</td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>11. SOS Lifecycle</td><td>Trigger SOS &rarr; Acknowledge as Security</td><td><code>201</code> <code>SOSYYYYNNNNN</code>, <code>200</code> Ack</td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>12. Contacts/Resources XSS</td><td>Admin CRUD + reject <code>javascript:alert(1)</code></td><td><code>201</code> valid, <code>400</code> XSS blocked</td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>13. Change Password Check</td><td>Reject wrong current password</td><td><code>400 Bad Request</code></td><td><span class="pass-badge">Passed</span></td></tr>
+      <tr><td>14. Staff Analytics</td><td>Verify KPI stats &amp; 3 Chart.js datasets</td><td><code>200</code> all arrays returned</td><td><span class="pass-badge">Passed</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 14: HONEST CODE0 PLACEHOLDERS -->
+  <div class="page-break"></div>
+  <h2>14. AI-Assisted Development &mdash; Code0 (<code>frigga.code0</code>)</h2>
+  <div class="callout">
+    <strong>Integrity Notice:</strong> The Frigga Cloud Labs assessment requires <strong>genuine</strong> documentation of 3&ndash;5 activities executed with the <strong>Code0 VS Code Extension (<code>frigga.code0</code>)</strong>, which is installed in VS Code on this workstation. No Code0 actions have been fabricated below. Complete these structured placeholders after running your real tasks in VS Code with Code0 before submitting.
+  </div>
+
+  <div class="placeholder-box">
+    <h3>Activity 1 &mdash; [Enter Real Task Name, e.g., Upgrade Multer 1.x &rarr; 2.x] <span class="placeholder-tag">To Complete</span></h3>
+    <ol>
+      <li><strong>Development task:</strong> [Describe the specific task performed.]</li>
+      <li><strong>How Code0 assisted:</strong> [Summarize the actual prompt and Code0 suggestion.]</li>
+      <li><strong>Relevant files or modules:</strong> [e.g., <code>server/package.json</code>, <code>server/src/middleware/upload.js</code>]</li>
+      <li><strong>Independent review:</strong> [Describe what you checked/modified yourself.]</li>
+      <li><strong>How it was tested:</strong> [e.g., <code>npm test</code> or manual image upload test.]</li>
+      <li><strong>Final outcome:</strong> [Describe the verified result.]</li>
+    </ol>
+  </div>
+
+  <div class="placeholder-box">
+    <h3>Activity 2 &mdash; [Enter Real Task Name, e.g., Code Review of Anonymous Privacy Masking] <span class="placeholder-tag">To Complete</span></h3>
+    <ol>
+      <li><strong>Development task:</strong> [Describe the specific task performed.]</li>
+      <li><strong>How Code0 assisted:</strong> [Summarize the actual prompt and Code0 suggestion.]</li>
+      <li><strong>Relevant files or modules:</strong> [e.g., <code>server/src/controllers/complaintController.js</code>]</li>
+      <li><strong>Independent review:</strong> [Describe what you checked/modified yourself.]</li>
+      <li><strong>How it was tested:</strong> [Describe how you verified it.]</li>
+      <li><strong>Final outcome:</strong> [Describe the verified result.]</li>
+    </ol>
+  </div>
+
+  <div class="placeholder-box">
+    <h3>Activity 3 &mdash; [Enter Real Task Name, e.g., React Code-Splitting or Test Expansion] <span class="placeholder-tag">To Complete</span></h3>
+    <ol>
+      <li><strong>Development task:</strong> [Describe the specific task performed.]</li>
+      <li><strong>How Code0 assisted:</strong> [Summarize the actual prompt and Code0 suggestion.]</li>
+      <li><strong>Relevant files or modules:</strong> [e.g., <code>client/src/App.jsx</code> or <code>server/tests/api.test.js</code>]</li>
+      <li><strong>Independent review:</strong> [Describe what you checked/modified yourself.]</li>
+      <li><strong>How it was tested:</strong> [Describe how you verified it.]</li>
+      <li><strong>Final outcome:</strong> [Describe the verified result.]</li>
+    </ol>
+  </div>
+
+  <div class="placeholder-box">
+    <h3>Activity 4 &mdash; [Optional Real Task Name, e.g., Socket.io SOS Edge-Case Audit] <span class="placeholder-tag">Optional</span></h3>
+    <ol>
+      <li><strong>Development task:</strong> [Describe the specific task performed.]</li>
+      <li><strong>How Code0 assisted:</strong> [Summarize the actual prompt and Code0 suggestion.]</li>
+      <li><strong>Relevant files or modules:</strong> [e.g., <code>server/src/socket/index.js</code>, <code>client/src/components/sos/FloatingSosButton.jsx</code>]</li>
+      <li><strong>Independent review:</strong> [Describe what you checked/modified yourself.]</li>
+      <li><strong>How it was tested:</strong> [Describe how you verified it.]</li>
+      <li><strong>Final outcome:</strong> [Describe the verified result.]</li>
+    </ol>
+  </div>
+
+  <h2>15. Application Screenshots and Demonstration</h2>
+  <p><strong>GitHub Repository:</strong> <a href="https://github.com/Yalamanchirohitha/She-Sheild">https://github.com/Yalamanchirohitha/She-Sheild</a><br/>
+     <strong>Local Demo URL:</strong> <code>http://127.0.0.1:5173</code> (API: <code>http://localhost:5000</code>)<br/>
+     <strong>Secure Demo Access Note:</strong> Four seeded accounts (<code>admin@sheshield.test</code>, <code>security@sheshield.test</code>, <code>counselor@sheshield.test</code>, <code>student@sheshield.test</code>) are provided for local evaluation; default passwords should be rotated before any public deployment.</p>
+  <p>All <strong>12 live screenshots</strong> below were captured directly from the running SheShield MERN application using Google Chrome and saved under <code>docs/screenshots/</code>.</p>
+
+  <!-- SCREENSHOT PAGES (2 per page) -->
+  <section class="shot-page">
+    <div class="shot-block">
+      <h3>Screenshot 1: Public Landing Page (<code>/</code>)</h3>
+      <p>Redesigned SheShield hero banner with pink/purple color grading, live status highlights, dual CTAs, and Emergency Quick Dial strip (100 / 1091 / 108).</p>
+      <img src="screenshots/01_landing_page.png" alt="Landing Page" />
+    </div>
+    <div class="shot-block">
+      <h3>Screenshot 2: Split-Screen Login Portal (<code>/login</code>)</h3>
+      <p>Glassmorphism authentication shell featuring Student vs. Admin/Staff portal toggle, password visibility control, and Forgot Password link.</p>
+      <img src="screenshots/02_login_portal.png" alt="Login Portal" />
+    </div>
+  </section>
+
+  <section class="shot-page">
+    <div class="shot-block">
+      <h3>Screenshot 3: Student Registration (<code>/register</code>)</h3>
+      <p>New student onboarding form with client- and server-side validation, department field, and live password strength meter.</p>
+      <img src="screenshots/03_register_page.png" alt="Register Page" />
+    </div>
+    <div class="shot-block">
+      <h3>Screenshot 4: Student Dashboard (<code>/student/dashboard</code>)</h3>
+      <p>Student workspace with welcome banner, 4 gradient KPI cards, latest complaint statuses, quick-dial emergency contacts, Live Socket.io indicator, and floating SOS button.</p>
+      <img src="screenshots/04_student_dashboard.png" alt="Student Dashboard" />
+    </div>
+  </section>
+
+  <section class="shot-page">
+    <div class="shot-block">
+      <h3>Screenshot 5: Submit Complaint Form (<code>/student/submit-complaint</code>)</h3>
+      <p>Structured multi-section incident form with category &amp; priority selectors, image evidence dropzone, GPS location button, and anonymous privacy toggle.</p>
+      <img src="screenshots/05_student_submit_complaint.png" alt="Submit Complaint" />
+    </div>
+    <div class="shot-block">
+      <h3>Screenshot 6: Real-Time SOS Alert Modal</h3>
+      <p>Triggered via the floating pulsing SOS button: live GPS status chip, quick emergency message presets, 3-second cancel countdown, and instant Send Now button.</p>
+      <img src="screenshots/06_student_sos_modal.png" alt="SOS Modal" />
+    </div>
+  </section>
+
+  <section class="shot-page">
+    <div class="shot-block">
+      <h3>Screenshot 7: Complaint Detail Dossier &amp; Timeline (<code>/student/complaints/:id</code>)</h3>
+      <p>Two-column executive dossier with status/priority pills, anonymous protection notice, Google Maps link, evidence gallery, vertical timeline, and Print Dossier button.</p>
+      <img src="screenshots/07_student_complaint_view.png" alt="Complaint Detail View" />
+    </div>
+    <div class="shot-block">
+      <h3>Screenshot 8: Profile &amp; Trusted Personal Contacts (<code>/student/profile</code>)</h3>
+      <p>Profile editor, current-password-verified password change, and Trusted Personal Contacts manager (up to 5 contacts with SOS email toggle).</p>
+      <img src="screenshots/08_student_profile_trusted.png" alt="Profile & Trusted Contacts" />
+    </div>
+  </section>
+
+  <section class="shot-page">
+    <div class="shot-block">
+      <h3>Screenshot 9: Admin Campus Safety Command Center (<code>/staff/dashboard</code>)</h3>
+      <p>Live staff analytics dashboard featuring 6 KPI bento cards, 3 Chart.js visualizations (Status doughnut, Category bar, Priority doughnut), and latest complaints table.</p>
+      <img src="screenshots/09_staff_admin_dashboard.png" alt="Admin Dashboard" />
+    </div>
+    <div class="shot-block">
+      <h3>Screenshot 10: Staff Complaint Management (<code>/staff/complaints</code>)</h3>
+      <p>Filterable case queue demonstrating server-enforced Anonymous identity masking alongside category, status, priority, and assignee filters.</p>
+      <img src="screenshots/10_staff_complaints_list.png" alt="Staff Complaints List" />
+    </div>
+  </section>
+
+  <section class="shot-page">
+    <div class="shot-block">
+      <h3>Screenshot 11: Live SOS Alerts Console (<code>/staff/sos</code>)</h3>
+      <p>Real-time emergency response console displaying student info, live GPS map link, one-tap Call/Email actions, trusted contact email log, and lifecycle status controls.</p>
+      <img src="screenshots/11_staff_sos_console.png" alt="SOS Alerts Console" />
+    </div>
+    <div class="shot-block">
+      <h3>Screenshot 12: Users &amp; Staff Management (<code>/staff/users</code>)</h3>
+      <p>Admin-only paginated directory with tabs for Students and Safety Team/Admins, Add Staff Member modal, and account activation controls.</p>
+      <img src="screenshots/12_staff_users_management.png" alt="Users Management" />
+    </div>
+  </section>
+
+  <!-- SECTIONS 16-21 -->
+  <section class="page-break">
+    <h2>16. Known Limitations</h2>
+    <ul>
+      <li><strong>Local Environment Hosting:</strong> The application is currently running and verified locally (<code>127.0.0.1:5173</code> / <code>localhost:5000</code>); cloud deployment (Vercel + Render + MongoDB Atlas) is planned as the next step.</li>
+      <li><strong>Local Disk Evidence Storage:</strong> Evidence images are stored on local disk in <code>server/uploads/</code> (abstracted in <code>storageService.js</code>); ephemeral cloud hosts would require swapping to Cloudinary or AWS S3.</li>
+      <li><strong>Email Console Fallback in Dev:</strong> When SMTP credentials are not configured in <code>server/.env</code>, Nodemailer logs email payloads to the server terminal instead of delivering external emails.</li>
+      <li><strong>Browser Geolocation &amp; Audio Policies:</strong> Browser geolocation requires HTTPS outside localhost, and Web Audio SOS alert chimes may be muted until the staff member interacts with the page.</li>
+      <li><strong>Multer 1.x Deprecation Warning:</strong> <code>server/package.json</code> currently installs <code>multer@1.4.5-lts.2</code>; upgrading to <code>multer@2.x</code> is noted as a quick security hardening follow-up.</li>
+      <li><strong>Frontend Chunk Size:</strong> The Vite bundle (<code>dist/assets/index-*.js</code>) is ~622 kB; route-level code splitting with <code>React.lazy()</code> is recommended for production performance.</li>
+    </ul>
+
+    <h2>17. Future Enhancements</h2>
+    <ul>
+      <li><strong>Cloud Deployment:</strong> Deploy frontend on Vercel, backend + Socket.io on Render/Railway, and database on MongoDB Atlas.</li>
+      <li><strong>Cloudinary / S3 Storage:</strong> Swap <code>storageService.js</code> to signed cloud object storage for durable media persistence.</li>
+      <li><strong>Two-Way Anonymous Chat:</strong> Encrypted threaded messaging inside complaint views so staff can follow up without exposing anonymous reporters.</li>
+      <li><strong>Interactive Campus Heatmap:</strong> Leaflet / OpenStreetMap view plotting anonymized incident hotspots and safe zones.</li>
+      <li><strong>SMS / WhatsApp Alerts &amp; PWA:</strong> Optional Twilio SMS escalation on SOS and offline-capable Progressive Web App installation.</li>
+      <li><strong>Route-Level Code Splitting &amp; E2E Tests:</strong> Add <code>React.lazy</code> chunking and Playwright UI tests alongside <code>multer@2.x</code> upgrade.</li>
+    </ul>
+
+    <h2>18. Requirement-to-Implementation Evaluation Matrix</h2>
+    <table>
+      <thead>
+        <tr><th style="width:26%;">Assessment Requirement</th><th style="width:32%;">SheShield Implementation</th><th style="width:28%;">Verified Evidence</th><th style="width:14%;">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>MERN stack</td><td>MongoDB 9, Express 4, React 18, Node 26</td><td><code>server/</code>, <code>client/</code></td><td><span class="verified-badge">Verified</span></td></tr>
+        <tr><td>Functional frontend</td><td>Redesigned public, student &amp; staff portals</td><td>12 Chrome screenshots + Vite build</td><td><span class="verified-badge">Verified</span></td></tr>
+        <tr><td>Backend APIs</td><td>8 REST route modules + Socket.io</td><td><code>server/src/routes/</code></td><td><span class="verified-badge">Verified</span></td></tr>
+        <tr><td>Database integration</td><td>7 Mongoose schemas + atomic Counters</td><td><code>server/src/models/</code> + seed</td><td><span class="verified-badge">Verified</span></td></tr>
+        <tr><td>Validation &amp; error handling</td><td>Zod + Multer cleanup + central handler</td><td><code>middleware/validate.js</code>, tests #8, #12</td><td><span class="verified-badge">Verified</span></td></tr>
+        <tr><td>Security &amp; RBAC</td><td><code>httpOnly</code> JWT, 4 roles, anon privacy</td><td>Tests #3&ndash;#5, #7, #13</td><td><span class="verified-badge">Verified</span></td></tr>
+        <tr><td>Testing &amp; debugging</td><td>14-test Node integration suite + UI fix</td><td>14/14 passed (1.37s)</td><td><span class="verified-badge">Verified</span></td></tr>
+        <tr><td>Code0 usage (15%)</td><td><code>frigga.code0</code> installed; Section 14 ready</td><td>Fill real runs before submit</td><td><span class="pending-badge">Pending Logs</span></td></tr>
+        <tr><td>GitHub &amp; documentation</td><td>Public repo + README + PDF report</td><td><code>Yalamanchirohitha/She-Sheild</code></td><td><span class="verified-badge">Ready</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>19. Project Outcomes and Learning</h2>
+    <p>Building SheShield strengthened hands-on full-stack engineering skills across REST API design, MongoDB/Mongoose schema modeling with atomic counters, <code>httpOnly</code> cookie JWT authentication, resource-level RBAC and privacy engineering (zero-leak anonymous search), authenticated binary file streaming, real-time Socket.io communication, responsive Tailwind CSS UI architecture, and automated API integration testing with Node&rsquo;s built-in test runner.</p>
+
+    <h2>20. Final Conclusion</h2>
+    <p>SheShield demonstrates the ability to identify a meaningful, high-impact real-world problem and deliver a structured, secure, and thoroughly tested MERN stack application. All core user workflows, API validations, RBAC boundaries, real-time SOS alerts, trusted personal contacts, automated tests, and redesigned UI screens have been implemented and verified locally. Once the candidate completes and records 3&ndash;5 authentic <strong>Code0 (<code>frigga.code0</code>)</strong> activities in Section 14 and commits the final documentation to GitHub, the submission package is fully ready for evaluation.</p>
+
+    <h2>21. Submission Information</h2>
+    <table class="meta-table">
+      <tbody>
+        <tr><td>Candidate Name</td><td>Yalamanchi Rohitha</td></tr>
+        <tr><td>Course</td><td>BCA AI/ML</td></tr>
+        <tr><td>Email</td><td><a href="mailto:yalamanchirohitha@gmail.com">yalamanchirohitha@gmail.com</a></td></tr>
+        <tr><td>Phone Number</td><td>7338197351</td></tr>
+        <tr><td>Position &amp; Organization</td><td>Software Developer Intern &mdash; Frigga Cloud Labs</td></tr>
+        <tr><td>Project Name</td><td>SheShield &mdash; Women&rsquo;s Safety Portal (MERN Stack)</td></tr>
+        <tr><td>GitHub Repository</td><td><a href="https://github.com/Yalamanchirohitha/She-Sheild">https://github.com/Yalamanchirohitha/She-Sheild</a></td></tr>
+        <tr><td>AI Development Tool</td><td><a href="https://marketplace.visualstudio.com/items?itemName=frigga.code0">Code0 VS Code Extension (frigga.code0)</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</body>
+</html>

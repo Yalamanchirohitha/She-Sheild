@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: sheshield
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm run build:render
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: COOKIE_NAME
+        value: sheshield_token
+      - key: MONGODB_URI
+        sync: false
+      - key: ADMIN_ALERT_EMAIL
+        value: admin@sheshield.test
+      - key: UPLOAD_DIR
+        value: uploads
+      - key: MAX_FILE_SIZE_MB
+        value: 5
